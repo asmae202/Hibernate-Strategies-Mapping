@@ -1,3 +1,173 @@
+## TP Hibernate Héritage
+
+## Objectif du TP
+
+Ce TP a pour but de :
+
+-Créer un projet Maven avec Hibernate et H2
+
+-Implémenter les 3 stratégies d’héritage JPA
+
+-Comprendre la différence entre ces stratégies
+
+-Tester les opérations CRUD et les requêtes polymorphiques
+
+## Étape 1: Création du projet Maven
+
+-Création d’un projet Maven
+
+-Configuration du groupId, artifactId
+
+-Organisation des packages
+
+## Étape 2: Ajout des dépendances
+
+Ajout dans pom.xml : -permettre la persistance des entités et les tests.
+
+## Étape 3: Configuration JPA
+
+Création du fichier persistence.xml :
+
+Déclaration des entités
+
+Configuration de la base H2
+
+Définition du provider Hibernate
+
+Type de transaction : RESOURCE_LOCAL
+
+## Étape 4: Stratégie SINGLE_TABLE
+
+Hiérarchie :
+
+-Vehicule (classe mère abstraite)
+
+-Voiture
+
+-Moto
+
+Annotation utilisée :
+@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
+
+
+-Fonctionnement :
+
+Une seule table pour toute la hiérarchie
+
+Colonne discriminante pour différencier les types
+
+-Avantage :
+
+Requêtes rapides
+
+-Inconvénient :
+
+Colonnes NULL possibles
+
+## Diagramme de classe correspondant a Stratégie SINGLE_TABLE:
+
+![HIBERNATE LAB4 SINGLE_TABLE](https://github.com/user-attachments/assets/0bb8d69d-65ec-46a4-922a-71553b2ea05d)
+
+## Étape 5: Stratégie JOINED
+
+
+-Hiérarchie :
+
+Employe (classe mère abstraite)
+
+Developpeur
+
+Manager
+
+-Annotation utilisée :
+@Inheritance(strategy = InheritanceType.JOINED)
+Fonctionnement :
+
+Une table pour la classe mère
+
+Une table pour chaque sous-classe
+
+Relations par clé étrangère
+
+-Avantage :
+
+Base bien normalisée
+
+-Inconvénient :
+
+Jointures nécessaires (plus lent)
+
+## Diagramme de classe correspondant a Stratégie JOINED:
+
+![HIBERNATE LAB4 JOINED ](https://github.com/user-attachments/assets/6911e818-6f88-4df7-9b8d-8fb2d8e0d259)
+
+## Étape 6: Stratégie TABLE_PER_CLASS
+-Hiérarchie :
+
+Produit (classe mère abstraite)
+
+Livre
+
+Electronique
+
+-Annotation utilisée :
+@Inheritance(strategy = InheritanceType.TABLE_PER_CLASS)
+Fonctionnement :
+
+Une table par sous-classe
+
+Pas de table pour la classe abstraite
+
+Champs communs dupliqués
+
+-Avantage :
+
+Pas de colonnes NULL
+
+-Inconvénient :
+
+Duplication des données
+
+# Diagramme de classe correspondant a Stratégie TABLE_PER_CLASS:
+
+![HIBERNATE LAB4 ABLE_PER_CLASS](https://github.com/user-attachments/assets/ca6542d3-48b2-480d-b42e-45fdee892514)
+
+
+## Étape 7:Classe principale (App.java)
+
+-Création de l’EntityManager
+
+-Persistance des objets
+
+-Exécution des requêtes polymorphiques 
+
+Objectif : comparer le comportement SQL des 3 stratégies.
+
+
+## Conclusion
+
+Ce TP nous a permis de comprendre :
+
+-Comment fonctionne l’héritage en JPA
+
+-Comment Hibernate génère les tables
+
+-L’impact des stratégies sur la structure de la base
+
+-Les différences de performance et d’organisation
+
+-Le choix de la stratégie dépend du besoin :
+
+Performance → SINGLE_TABLE
+
+Structure propre → JOINED
+
+Indépendance totale → TABLE_PER_CLASS
+
+## Resultat d'execution:
+
+
+
 ![lab4 Hibernate sc1](https://github.com/user-attachments/assets/b757e3c4-0f12-4669-86d6-7b858ec06d73)
 ![lab4 Hibernate sc2](https://github.com/user-attachments/assets/6d6a7322-39cd-41c8-b95d-9241d7790711)
 ![lab4 Hibernate sc3](https://github.com/user-attachments/assets/4249acc9-c655-4a0f-aaa2-45dccc38fd2c)
